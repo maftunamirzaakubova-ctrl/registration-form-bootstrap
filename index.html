@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #edf3f5;
+        }
+    </style>
+</head>
+
+<body class="py-4">
+    <div class="container">
+        <form action="Registration" method="post" id="registrationForm">
+            <div class="card shadow-sm border-0 overflow-hidden">
+                <div class="card-header bg-primary text-white py-3 px-4">
+                    <h4 class="mb-1 fw-bold d-flex align-items-center">
+                        <i class="bi bi-person-plus me-2 fs-3"></i>
+                        Registration Form
+                    </h4>
+                    <p class="mb-0 text-white-50 small">
+                        Please fill in all required fields marked with * to create your account
+                    </p>
+                </div>
+
+                <div class="card-body p-4">
+                    <!-- 1. PERSONAL INFORMATION -->
+                    <h6 class="text-primary fw-bold text-uppercase mb-3">1. Personal Information</h6>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label fw-semibold">First Name *</label>
+                            <input type="text" class="form-control" id="firstName" name="firstName" placeholder="John"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label fw-semibold">Last Name *</label>
+                            <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Doe"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label for="dob" class="form-label fw-semibold">Date of Birth *</label>
+                            <input type="date" class="form-control" id="dob" name="dob" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="age" class="form-label fw-semibold">Age</label>
+                            <input type="number" class="form-control" id="age" name="age" min="0" max="120"
+                                placeholder="25">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold d-block">Gender *</label>
+                            <div class="pt-1">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="gender" id="male" value="male"
+                                        required>
+                                    <label class="form-check-label" for="male">Male</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="gender" id="female"
+                                        value="female">
+                                    <label class="form-check-label" for="female">Female</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. ACCOUNT & CONTACT DETAILS -->
+                    <h6 class="text-primary fw-bold text-uppercase mb-3">2. Account & Contact Details</h6>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="username" class="form-label fw-semibold">Username *</label>
+                            <div class="input-group">
+                                <span class="input-group-text">@</span>
+                                <input type="text" class="form-control" id="username" name="username"
+                                    placeholder="johndoe" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label fw-semibold">Email Address *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="password" class="form-label fw-semibold">Password *</label>
+                            <input type="password" class="form-control" id="password" name="password"
+                                placeholder="Minimum 8 characters" minlength="8" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="confirmPassword" class="form-label fw-semibold">Confirm Password *</label>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                                placeholder="Repeat your password" minlength="8" required>
+                            <div class="invalid-feedback" id="passwordMismatch">Passwords do not match.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label fw-semibold">Phone Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                <input type="tel" class="form-control" id="phone" name="phone"
+                                    placeholder="+998 90 123 45 67">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="website" class="form-label fw-semibold">Website / Portfolio URL</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-globe"></i></span>
+                                <input type="url" class="form-control" id="website" name="website"
+                                    placeholder="https://example.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. ADDRESS & LOCATION -->
+                    <h6 class="text-primary fw-bold text-uppercase border-bottom pb-2 mt-4 mb-3">
+                        3. Address & Location
+                    </h6>
+
+                    <div class="mb-3">
+                        <label for="streetAddress" class="form-label fw-semibold">Street Address</label>
+                        <input type="text" class="form-control" id="streetAddress" name="streetAddress"
+                            placeholder="123 Main Street, Apt 4B">
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <label for="country" class="form-label fw-semibold">Country *</label>
+                            <select class="form-select" id="country" name="country" required>
+                                <option value="" selected disabled>Choose...</option>
+                                <option value="AF">Afg‘oniston</option>
+                                <option value="AX">Aland orollari</option>
+                                <option value="AL">Albaniya</option>
+                                <option value="US">Amerika Qo‘shma Shtatlari</option>
+                                <option value="AS">Amerika Samoasi</option>
+                                <option value="AD">Andorra</option>
+                                <option value="AI">Angilya</option>
+                                <option value="AO">Angola</option>
+                                <option value="AQ">Antarktida</option>
+                                <option value="AG">Antigua va Barbuda</option>
+                                <option value="AR">Argentina</option>
+                                <option value="AM">Armaniston</option>
+                                <option value="AW">Aruba</option>
+                                <option value="AU">Avstraliya</option>
+                                <option value="AT">Avstriya</option>
+                                <option value="BS">Bagama orollari</option>
+                                <option value="BH">Bahrayn</option>
+                                <option value="BD">Bangladesh</option>
+                                <option value="BB">Barbados</option>
+                                <option value="BY">Belarus</option>
+                                <option value="BE">Belgiya</option>
+                                <option value="BZ">Beliz</option>
+                                <option value="BJ">Benin</option>
+                                <option value="BM">Bermuda orollari</option>
+                                <option value="AE">Birlashgan Arab Amirliklari</option>
+                                <option value="BG">Bolgariya</option>
+                                <option value="BO">Boliviya</option>
+                                <option value="BA">Bosniya va Gersegovina</option>
+                                <option value="BW">Botsvana</option>
+                                <option value="BR">Braziliya</option>
+                                <option value="BN">Bruney</option>
+                                <option value="BF">Burkina-Faso</option>
+                                <option value="BI">Burundi</option>
+                                <option value="BT">Butan</option>
+                                <option value="GB">Buyuk Britaniya</option>
+                                <option value="BV">Buve oroli</option>
+                                <option value="TD">Chad</option>
+                                <option value="ME">Chernogoriya</option>
+                                <option value="CZ">Chexiya</option>
+                                <option value="CL">Chili</option>
+                                <option value="DK">Daniya</option>
+                                <option value="DM">Dominika</option>
+                                <option value="DO">Dominikan Respublikasi</option>
+                                <option value="ET">Efiopiya</option>
+                                <option value="EC">Ekvador</option>
+                                <option value="GQ">Ekvatorial Gvineya</option>
+                                <option value="ER">Eritreya</option>
+                                <option value="IR">Eron</option>
+                                <option value="EE">Estoniya</option>
+                                <option value="SZ">Esvatini</option>
+                                <option value="PS">Falastin</option>
+                                <option value="FO">Farer orollari</option>
+                                <option value="FJ">Fiji</option>
+                                <option value="PH">Filippin</option>
+                                <option value="FI">Finlandiya</option>
+                                <option value="FK">Folklend orollari</option>
+                                <option value="FR">Fransiya</option>
+                                <option value="GF">Fransiya Gvianasi</option>
+                                <option value="PF">Fransiya Polineziyasi</option>
+                                <option value="TF">Fransiya Janubiy hududlari</option>
+                                <option value="GA">Gabon</option>
+                                <option value="HT">Gaiti</option>
+                                <option value="GM">Gambiya</option>
+                                <option value="GH">Gana</option>
+                                <option value="GY">Gayana</option>
+                                <option value="DE">Germaniya</option>
+                                <option value="GG">Gernsi</option>
+                                <option value="GI">Gibraltar</option>
+                                <option value="HN">Gonduras</option>
+                                <option value="HK">Gonkong</option>
+                                <option value="GD">Grenada</option>
+                                <option value="GL">Grenlandiya</option>
+                                <option value="GR">Gretsiya</option>
+                                <option value="GE">Gruziya</option>
+                                <option value="GU">Guam</option>
+                                <option value="GP">Gvadelupa</option>
+                                <option value="GT">Gvatemala</option>
+                                <option value="GN">Gvineya</option>
+                                <option value="GW">Gvineya-Bisau</option>
+                                <option value="IN">Hindiston</option>
+                                <option value="IO">Hind okeanidagi Britaniya hududi</option>
+                                <option value="ID">Indoneziya</option>
+                                <option value="JO">Iordaniya</option>
+                                <option value="IE">Irlandiya</option>
+                                <option value="IQ">Iroq</option>
+                                <option value="IS">Islandiya</option>
+                                <option value="ES">Ispaniya</option>
+                                <option value="IL">Isroil</option>
+                                <option value="IT">Italiya</option>
+                                <option value="ZA">Janubiy Afrika Respublikasi</option>
+                                <option value="GS">Janubiy Georgiya va Janubiy Sendvich orollari</option>
+                                <option value="KR">Janubiy Koreya</option>
+                                <option value="SS">Janubiy Sudan</option>
+                                <option value="DZ">Jazoir</option>
+                                <option value="JE">Jersi</option>
+                                <option value="DJ">Jibuti</option>
+                                <option value="CV">Kabo-Verde</option>
+                                <option value="KH">Kambodja</option>
+                                <option value="CM">Kamerun</option>
+                                <option value="CA">Kanada</option>
+                                <option value="BQ">Karib Niderlandiyasi</option>
+                                <option value="KY">Kayman orollari</option>
+                                <option value="KE">Keniya</option>
+                                <option value="CY">Kipr</option>
+                                <option value="KI">Kiribati</option>
+                                <option value="CC">Kokos (Kiling) orollari</option>
+                                <option value="CO">Kolumbiya</option>
+                                <option value="KM">Komor orollari</option>
+                                <option value="CG">Kongo</option>
+                                <option value="CD">Kongo Demokratik Respublikasi</option>
+                                <option value="XK">Kosovo</option>
+                                <option value="CR">Kosta-Rika</option>
+                                <option value="CI">Kot-d’Ivuar</option>
+                                <option value="CU">Kuba</option>
+                                <option value="CK">Kuk orollari</option>
+                                <option value="CW">Kyurasao</option>
+                                <option value="LA">Laos</option>
+                                <option value="LV">Latviya</option>
+                                <option value="LS">Lesoto</option>
+                                <option value="LR">Liberiya</option>
+                                <option value="LB">Livan</option>
+                                <option value="LY">Liviya</option>
+                                <option value="LT">Litva</option>
+                                <option value="LI">Lixtenshteyn</option>
+                                <option value="LU">Lyuksemburg</option>
+                                <option value="MG">Madagaskar</option>
+                                <option value="MO">Makao</option>
+                                <option value="MW">Malavi</option>
+                                <option value="MY">Malayziya</option>
+                                <option value="MV">Maldiv orollari</option>
+                                <option value="ML">Mali</option>
+                                <option value="MT">Malta</option>
+                                <option value="CF">Markaziy Afrika Respublikasi</option>
+                                <option value="MA">Marokash</option>
+                                <option value="MH">Marshall orollari</option>
+                                <option value="MQ">Martinika</option>
+                                <option value="MU">Mavrikiy</option>
+                                <option value="MR">Mavritaniya</option>
+                                <option value="YT">Mayotta</option>
+                                <option value="MX">Meksika</option>
+                                <option value="IM">Men oroli</option>
+                                <option value="FM">Mikroneziya</option>
+                                <option value="EG">Misr</option>
+                                <option value="MD">Moldova</option>
+                                <option value="MC">Monako</option>
+                                <option value="MN">Mo‘g‘uliston</option>
+                                <option value="MS">Montserrat</option>
+                                <option value="MZ">Mozambik</option>
+                                <option value="MM">Myanma</option>
+                                <option value="NA">Namibiya</option>
+                                <option value="NR">Nauru</option>
+                                <option value="NP">Nepal</option>
+                                <option value="NL">Niderlandiya</option>
+                                <option value="NE">Niger</option>
+                                <option value="NG">Nigeriya</option>
+                                <option value="NI">Nikaragua</option>
+                                <option value="NU">Niue</option>
+                                <option value="NF">Norfolk oroli</option>
+                                <option value="NO">Norvegiya</option>
+                                <option value="UZ">O‘zbekiston</option>
+                                <option value="AZ">Ozarbayjon</option>
+                                <option value="PW">Palau</option>
+                                <option value="PA">Panama</option>
+                                <option value="PG">Papua — Yangi Gvineya</option>
+                                <option value="PY">Paragvay</option>
+                                <option value="PE">Peru</option>
+                                <option value="PN">Pitkern orollari</option>
+                                <option value="PK">Pokiston</option>
+                                <option value="PL">Polsha</option>
+                                <option value="PT">Portugaliya</option>
+                                <option value="PR">Puerto-Riko</option>
+                                <option value="QA">Qatar</option>
+                                <option value="KG">Qirg‘iziston</option>
+                                <option value="KZ">Qozog‘iston</option>
+                                <option value="KW">Quvayt</option>
+                                <option value="RE">Reyunon</option>
+                                <option value="CX">Rojdestvo oroli</option>
+                                <option value="RU">Rossiya</option>
+                                <option value="RW">Ruanda</option>
+                                <option value="RO">Ruminiya</option>
+                                <option value="SV">Salvador</option>
+                                <option value="WS">Samoa</option>
+                                <option value="SM">San-Marino</option>
+                                <option value="ST">San-Tome va Prinsipi</option>
+                                <option value="SA">Saudiya Arabistoni</option>
+                                <option value="SJ">Shpitsbergen va Yan-Mayen</option>
+                                <option value="KP">Shimoliy Koreya</option>
+                                <option value="MK">Shimoliy Makedoniya</option>
+                                <option value="MP">Shimoliy Mariana orollari</option>
+                                <option value="LK">Shri-Lanka</option>
+                                <option value="SE">Shvetsiya</option>
+                                <option value="CH">Shveysariya</option>
+                                <option value="SN">Senegal</option>
+                                <option value="BL">Sen-Bartelemi</option>
+                                <option value="MF">Sen-Marten (Fransiya)</option>
+                                <option value="PM">Sen-Pyer va Mikelon</option>
+                                <option value="KN">Sent-Kits va Nevis</option>
+                                <option value="LC">Sent-Lyusiya</option>
+                                <option value="VC">Sent-Vinsent va Grenadina</option>
+                                <option value="RS">Serbiya</option>
+                                <option value="SC">Seyshel orollari</option>
+                                <option value="TL">Sharqiy Timor</option>
+                                <option value="EH">G‘arbiy Sahroi Kabir</option>
+                                <option value="SG">Singapur</option>
+                                <option value="SX">Sint-Marten (Niderlandiya)</option>
+                                <option value="SK">Slovakiya</option>
+                                <option value="SI">Sloveniya</option>
+                                <option value="SB">Solomon orollari</option>
+                                <option value="SO">Somali</option>
+                                <option value="SD">Sudan</option>
+                                <option value="SR">Surinam</option>
+                                <option value="SY">Suriya</option>
+                                <option value="SL">Syerra-Leone</option>
+                                <option value="TH">Tailand</option>
+                                <option value="TZ">Tanzaniya</option>
+                                <option value="TW">Tayvan</option>
+                                <option value="TG">Togo</option>
+                                <option value="TJ">Tojikiston</option>
+                                <option value="TK">Tokelau</option>
+                                <option value="TO">Tonga</option>
+                                <option value="TT">Trinidad va Tobago</option>
+                                <option value="TN">Tunis</option>
+                                <option value="TR">Turkiya</option>
+                                <option value="TM">Turkmaniston</option>
+                                <option value="TC">Turks va Kaykos orollari</option>
+                                <option value="TV">Tuvalu</option>
+                                <option value="UG">Uganda</option>
+                                <option value="UA">Ukraina</option>
+                                <option value="OM">Ummon</option>
+                                <option value="WF">Uollis va Futuna</option>
+                                <option value="UY">Urugvay</option>
+                                <option value="VU">Vanuatu</option>
+                                <option value="VA">Vatikan</option>
+                                <option value="VE">Venesuela</option>
+                                <option value="HU">Vengriya</option>
+                                <option value="VG">Virgin orollari (Britaniya)</option>
+                                <option value="VI">Virgin orollari (AQSh)</option>
+                                <option value="VN">Vyetnam</option>
+                                <option value="HM">Xerd va Makdonald orollari</option>
+                                <option value="CN">Xitoy</option>
+                                <option value="HR">Xorvatiya</option>
+                                <option value="YE">Yaman</option>
+                                <option value="JM">Yamayka</option>
+                                <option value="NC">Yangi Kaledoniya</option>
+                                <option value="NZ">Yangi Zelandiya</option>
+                                <option value="JP">Yaponiya</option>
+                                <option value="ZM">Zambiya</option>
+                                <option value="ZW">Zimbabve</option>
+                                <option value="SH">Muqaddas Yelena oroli</option>
+                                <option value="UM">AQShning chetki kichik orollari</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="city" class="form-label fw-semibold">City</label>
+                            <input type="text" class="form-control" id="city" name="city" placeholder="Tashkent">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="postalCode" class="form-label fw-semibold">Postal Code</label>
+                            <input type="text" class="form-control" id="postalCode" name="postalCode"
+                                placeholder="100000">
+                        </div>
+                    </div>
+
+                    <!-- 4. ADDITIONAL DETAILS & PREFERENCES -->
+                    <h6 class="text-primary fw-bold text-uppercase border-bottom pb-2 mt-4 mb-3">
+                        4. Additional Details & Preferences
+                    </h6>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label for="startDate" class="form-label fw-semibold">Preferred Start Date</label>
+                            <input type="date" class="form-control" id="startDate" name="startDate">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="contactTime" class="form-label fw-semibold">Best Time to Contact</label>
+                            <input type="time" class="form-control" id="contactTime" name="contactTime">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="themeColor" class="form-label fw-semibold">Profile Theme Color</label>
+                            <input type="color" class="w-100 form-control form-control-color" id="themeColor"
+                                name="themeColor" value="#0D6EFD" title="Choose your color">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="profileFile" class="form-label fw-semibold">Profile Photo / CV</label>
+                            <input type="file" class="form-control" id="profileFile" name="profileFile">
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label for="experienceRange" class="form-label fw-semibold mb-0">Experience Level (0–10
+                                    years)</label>
+                                <span class="badge bg-primary" id="rangeValue">6 yrs</span>
+                            </div>
+                            <input type="range" class="form-range" min="0" max="10" value="6" id="experienceRange"
+                                name="experienceYears">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="form-label fw-semibold d-block">Interests</span>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="interests" value="programming"
+                                id="interestProgramming">
+                            <label class="form-check-label" for="interestProgramming">Programming</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="interests" value="ui-ux"
+                                id="interestUiUx">
+                            <label class="form-check-label" for="interestUiUx">UI/UX Design</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="interests" value="literature"
+                                id="interestLiterature">
+                            <label class="form-check-label" for="interestLiterature">Literature</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="interests" value="sports"
+                                id="interestSports">
+                            <label class="form-check-label" for="interestSports">Sports</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="bio" class="form-label fw-semibold">Short Bio / About You</label>
+                        <textarea class="form-control" id="bio" name="bio" rows="4"
+                            placeholder="Write a few sentences about yourself..."></textarea>
+                    </div>
+
+                    <div class="mb-2">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="newsletterSwitch"
+                                name="newsletter" checked>
+                            <label class="form-check-label" for="newsletterSwitch">
+                                Subscribe to email updates and newsletters
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms">
+                            I agree to the <a href="/terms" target="_blank" rel="noopener">Terms and Conditions</a> and
+                            <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> *
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-white py-3 px-4 d-flex justify-content-end gap-2">
+                    <button type="reset" class="btn btn-outline-secondary px-4">Reset</button>
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-check2-circle me-1"></i>Create Account
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const rangeInput = document.getElementById('experienceRange');
+        const rangeOutput = document.getElementById('rangeValue');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+
+        function updateRangeLabel() {
+            const years = Number(rangeInput.value);
+            rangeOutput.textContent = `${years} ${years === 1 ? 'yr' : 'yrs'}`;
+        }
+
+        function validatePasswords() {
+            if (confirmPassword.value && password.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity('Passwords do not match');
+                confirmPassword.classList.add('is-invalid');
+            } else {
+                confirmPassword.setCustomValidity('');
+                confirmPassword.classList.remove('is-invalid');
+            }
+        }
+
+        updateRangeLabel();
+        rangeInput.addEventListener('input', updateRangeLabel);
+        password.addEventListener('input', validatePasswords);
+        confirmPassword.addEventListener('input', validatePasswords);
+
+        form.addEventListener('reset', () => {
+            requestAnimationFrame(() => {
+                rangeInput.value = '6';
+                updateRangeLabel();
+                confirmPassword.setCustomValidity('');
+                confirmPassword.classList.remove('is-invalid');
+            });
+        });
+    </script>
+</body>
+
+</html>
